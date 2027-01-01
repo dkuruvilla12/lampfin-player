@@ -1,11 +1,11 @@
 // swift-tools-version: 6.3
-// MPVUI 0.11.0 (github.com/LePips/MPVUI), cut down to what Lampfin needs on Apple TV, with a player that has no GPL parts.
+// MPVUI 0.11.0 (github.com/LePips/MPVUI), cut down to what Lampfin needs on Apple TV, iPhone and iPad, with a player that has no GPL parts.
 // The Swift code is unchanged. ../build.sh makes the player in Libmpv.xcframework.zip.
 import PackageDescription
 
 let package = Package(
     name: "MPVUI",
-    platforms: [.tvOS(.v18)],
+    platforms: [.tvOS(.v18), .iOS(.v18)],
     products: [.library(name: "MPVUI", targets: ["MPVUI"])],
     targets: [
         .binaryTarget(name: "Libmpv", path: "Libmpv.xcframework.zip"),

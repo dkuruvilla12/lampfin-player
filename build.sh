@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the Apple TV video player (MPVUI 0.11.0) without its GPL parts, which leaves it under the LGPL, version 3.
+# Builds the Apple TV, iPhone and iPad video player (MPVUI 0.11.0) without its GPL parts, which leaves it under the LGPL, version 3.
 #   sh tvos/player/build.sh FOLDER     needs about 4 GB, and downloads about 550 MB
 # Needs Xcode 27.3, Python 3.10 or later, and nasm 3.02 and glslc (part of shaderc) in the path. The patch names the exact
 # versions it was made with, and the build stops if yours differ: change them in Build/Inputs.lock.json.
@@ -14,6 +14,6 @@ curl -fL https://codeload.github.com/LePips/MPVUI/tar.gz/refs/tags/0.11.0 | tar 
 patch -p1 < "$here/no-gpl.patch"
 export MPVBUILD_TOOLS="$(dirname "$(command -v glslc)")"
 python3 Build/mpvbuild doctor --bootstrap
-python3 Build/mpvbuild build --slices tvos,tvsimulator --arch arm64
+python3 Build/mpvbuild build --slices tvos,tvsimulator,ios,isimulator --arch arm64
 cp .build/mpvbuild/candidates/dev/*/Libmpv.xcframework.zip "$here/MPVUI/"
 echo "Done. Lampfin's next build uses this player."
